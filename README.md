@@ -13,13 +13,13 @@ Labelled demo screens based on the actual UI/design (fictional data):
 
 | Login | Elder dashboard / My Day |
 |---|---|
-| ![Login demo screen](docs/screenshots/login.svg) | ![Elder dashboard demo screen](docs/screenshots/elder-dashboard.svg) |
+| ![Login demo screen](docs/screenshots/login.png) | ![Elder dashboard demo screen](docs/screenshots/elder-dashboard.png) |
 
 | Caregiver dashboard | Medications |
 |---|---|
-| ![Caregiver dashboard demo screen](docs/screenshots/caregiver-dashboard.svg) | ![Medications demo screen](docs/screenshots/medications.svg) |
+| ![Caregiver dashboard demo screen](docs/screenshots/caregiver-dashboard.png) | ![Medications demo screen](docs/screenshots/medications.png) |
 
-![Emergency SOS demo screen](docs/screenshots/sos.svg)
+![Emergency SOS demo screen](docs/screenshots/sos.png)
 
 ## Try it
 
