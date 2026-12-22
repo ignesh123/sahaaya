@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sahaaya — Elderly-Care Voice Companion (Demo)</title>
+  <meta name="description" content="Sahaaya: a demo AI elderly-care voice companion with medication reminders, a simulated SOS, and a caregiver dashboard. Local, rule-based assistant — no data leaves your browser." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div>
+        <h1>🌿 Sahaaya</h1>
+        <p class="tagline">A friendly voice companion for elders — and peace of mind for family.</p>
+      </div>
+      <span class="badge" title="This build runs entirely in your browser">Demo · runs locally</span>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <p class="notice" role="note">
+      <strong>Demo build:</strong> the assistant uses simple <em>local, rule-based logic</em> in your
+      browser — no AI service is called and nothing is sent anywhere. The SOS button only writes to a
+      simulated alert log on this page; it does <strong>not</strong> contact anyone. In a real emergency,
+      call your local emergency number.
+    </p>
+
+    <div class="grid">
+      <!-- Chat -->
+      <section class="card" aria-labelledby="chat-heading">
+        <h2 id="chat-heading">💬 Talk to Sahaaya</h2>
+        <div id="chat-log" class="chat-log" aria-live="polite" aria-label="Conversation"></div>
+
+        <form id="chat-form" class="chat-form">
+          <label class="sr-only" for="chat-input">Type a message</label>
+          <input id="chat-input" type="text" placeholder="Type here… e.g. Hello, or “Did I take my medicine?”" autocomplete="off" />
+          <button type="submit" class="btn btn-primary">Send</button>
+          <button type="button" id="mic-btn" class="btn" aria-pressed="false" title="Speak instead of typing">🎙️ Speak</button>
+        </form>
+        <p id="voice-status" class="hint" role="status"></p>
+        <label class="toggle">
+          <input type="checkbox" id="speak-replies" checked />
+          Read replies aloud (text-to-speech, if supported)
+        </label>
+        <div class="chips" aria-label="Quick messages">
+          <button type="button" class="chip" data-say="Hello">Hello</button>
+          <button type="button" class="chip" data-say="How are you?">How are you?</button>
+          <button type="button" class="chip" data-say="Did I take my medicine?">My medicine?</button>
+          <button type="button" class="chip" data-say="What time is it?">What time is it?</button>
+          <button type="button" class="chip" data-say="I feel lonely">I feel lonely</button>
+        </div>
+      </section>
+
+      <!-- SOS -->
+      <section class="card sos-card" aria-labelledby="sos-heading">
+        <h2 id="sos-heading">🆘 SOS (simulated)</h2>
+        <p>Pressing this adds an entry to the simulated alert log below. <strong>It does not call anyone.</strong></p>
+        <button type="button" id="sos-btn" class="sos-btn">SOS — I need help</button>
+        <h3>Simulated alert log</h3>
+        <ul id="alert-log" class="alert-log"></ul>
+        <p id="alert-empty" class="hint">No simulated alerts yet.</p>
+      </section>
+
+      <!-- Medications -->
+      <section class="card" aria-labelledby="meds-heading">
+        <h2 id="meds-heading">💊 Medication reminders</h2>
+        <form id="med-form" class="med-form">
+          <div>
+            <label for="med-name">Medicine name</label>
+            <input id="med-name" type="text" placeholder="e.g. Vitamin D" required />
+          </div>
+          <div>
+            <label for="med-dose">Dose (optional)</label>
+            <input id="med-dose" type="text" placeholder="e.g. 1 tablet" />
+          </div>
+          <div>
+            <label for="med-time">Time</label>
+            <input id="med-time" type="time" required />
+          </div>
+          <button type="submit" class="btn btn-primary">Add reminder</button>
+        </form>
+        <p id="med-error" class="error" role="alert"></p>
+        <ul id="med-list" class="med-list"></ul>
+        <p id="med-empty" class="hint">No reminders yet — add your first one above. Reminders are saved in this browser (localStorage).</p>
+      </section>
+
+      <!-- Caregiver dashboard -->
+      <section class="card" aria-labelledby="dash-heading">
+        <h2 id="dash-heading">👨‍👩‍👧 Caregiver dashboard</h2>
+        <div class="stats">
+          <div class="stat">
+            <span class="stat-value" id="stat-adherence">—</span>
+            <span class="stat-label">Medication adherence</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" id="stat-taken">—</span>
+            <span class="stat-label">Doses taken</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" id="stat-next">—</span>
+            <span class="stat-label">Next dose</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" id="stat-alerts">0</span>
+            <span class="stat-label">Simulated SOS alerts</span>
+          </div>
+        </div>
+        <div class="progress" aria-hidden="true"><div id="adherence-bar" class="progress-bar"></div></div>
+        <h3>Recent activity</h3>
+        <ul id="activity-log" class="activity-log"></ul>
+        <p id="activity-empty" class="hint">Chats and alerts from this session will appear here.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="wrap site-footer">
+    <p>Sahaaya is a student demo project by Ignesh Sri Vacchav (B.Tech CSE (AI), SRM Ramapuram).
+       It is not a medical device and does not replace professional care or emergency services.</p>
+  </footer>
+
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
