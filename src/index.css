@@ -1,0 +1,20 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+*{-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:#faf7ef;color:#232d18;font-family:Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2{letter-spacing:-.02em}
+:focus-visible{outline:3px solid #b3653d;outline-offset:2px;border-radius:8px}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes pulse-ring{0%{box-shadow:0 0 0 0 rgba(190,40,35,.4)}70%{box-shadow:0 0 0 15px rgba(190,40,35,0)}100%{box-shadow:0 0 0 0 rgba(190,40,35,0)}}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.rise{animation:rise .45s cubic-bezier(.22,1,.36,1) both}
+.sos-pulse{animation:pulse-ring 2s infinite}
+.breathe{animation:breathe 3.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.text-scale-1{font-size:100%}.text-scale-2{font-size:112%}.text-scale-3{font-size:125%}
+.high-contrast{--hc:1}
+.high-contrast body,.high-contrast{background:#fff!important;color:#101608!important}
+.high-contrast section,.high-contrast button,.high-contrast input,.high-contrast select,.high-contrast textarea{border-color:#232d18!important}
+.high-contrast .text-forest-900\/60,.high-contrast .text-forest-900\/70,.high-contrast .text-forest-900\/65{color:#232d18!important}
+input,select,textarea{font-size:16px}
+::selection{background:#d6dfc6}
