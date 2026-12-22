@@ -1,96 +1,144 @@
-# 🌿 Sahaaya — Elderly-Care Voice Companion
+# 🌿 SAAHAYAA — Elderly Care Platform
 
-Sahaaya (सहाय — "help/support") is a friendly voice companion concept for elderly users, with
-medication reminders, a simulated SOS, and a caregiver dashboard for family members.
+**SAAHAYAA** is a modern, accessible elderly-care platform that helps senior citizens live
+independently, safely and comfortably — connecting them with family members and caregivers
+through medication reminders, emergency SOS, health tracking, appointments, daily wellness
+check-ins and everyday assistance requests.
 
-> **Honest scope:** this is a front-end demo. The assistant's replies come from simple
-> **rule-based local logic** in [`logic.js`](logic.js) — no AI/LLM service is called, no data
-> leaves the browser, and the SOS button only writes to a simulated on-page alert log.
-> It is **not** a medical device and does not contact emergency services.
+Author: **Ignesh Sri Vacchav** — B.Tech CSE (AI), SRM Ramapuram, Chennai.
 
-Built by **Ignesh Sri Vacchav** — B.Tech CSE (AI), SRM Ramapuram, Chennai.
+## Demo screenshots
 
-<!-- Screenshot placeholder:
-     1. Open index.html in a browser.
-     2. Take a screenshot (desktop + mobile widths look good).
-     3. Save it as docs/screenshot.png in this repo.
-     4. Uncomment the line below.
-![Sahaaya screenshot](docs/screenshot.png)
--->
+Labelled demo screens based on the actual UI/design (fictional data):
+
+| Login | Elder dashboard / My Day |
+|---|---|
+| ![Login demo screen](docs/screenshots/login.svg) | ![Elder dashboard demo screen](docs/screenshots/elder-dashboard.svg) |
+
+| Caregiver dashboard | Medications |
+|---|---|
+| ![Caregiver dashboard demo screen](docs/screenshots/caregiver-dashboard.svg) | ![Medications demo screen](docs/screenshots/medications.svg) |
+
+![Emergency SOS demo screen](docs/screenshots/sos.svg)
+
+## Try it
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+```
+
+One-tap demo accounts on the login screen (fictional data), or log in manually:
+
+| Role | Email | Password |
+|---|---|---|
+| Senior citizen | `kamala@demo.saahayaa.in` | `demo1234` |
+| Family / caregiver | `ananya@demo.saahayaa.in` | `demo1234` |
+
+## Design system (2026 redesign)
+
+Premium elderly-care + family connectivity: deep olive, warm ivory, soft sage and muted terracotta; serif display type with Inter-like sans body, generous whitespace, Lucide icons, subtle shadows, large touch targets. Elder home leads with greeting, today's status, next medicine, **My Day** timeline, check-in, appointments and family shortcuts; caregiver home is distinct (latest check-in, pending help, adherence rhythm, wellbeing updates, emergency readiness). Voice-first commands (Web Speech + typed fallback) navigate and can mark a medicine taken. Accessibility: text scaling (standard/large/extra-large), higher contrast, reduced-motion, focus rings, ARIA labels. New real accounts start empty; seeded data exists only in labelled demo accounts.
 
 ## Features
 
-- **Chat companion** — rule-based local assistant (`getIntentReply` in `logic.js`) covering
-  greetings, medication questions, feeling unwell/lonely, time/date, hydration, and more.
-  Replies are clearly labelled "local demo", and medical questions are deflected to a
-  doctor/caregiver instead of giving advice.
-- **Voice input & output** — Web Speech API (`SpeechRecognition` + `speechSynthesis`) where the
-  browser supports it, with a clear text fallback message where it doesn't. Try Chrome/Edge
-  for voice input; typing always works.
-- **Medication reminders** — add/list/delete reminders, mark doses taken, see
-  taken/due/upcoming status. Saved in `localStorage`, so they survive a refresh.
-- **SOS button (simulated)** — logs a timestamped entry to a simulated alert log.
-  It does **not** call anyone; the UI says so plainly.
-- **Caregiver dashboard** — medication adherence %, doses taken, next dose, simulated alert
-  count, and a recent-activity feed (chats, dose updates, alerts).
-- **Accessible & responsive** — large base text, big tap targets, keyboard focus styles,
-  ARIA live regions, skip link, `prefers-reduced-motion` support, mobile-friendly layout.
+- **Authentication & roles** — login, registration with role selection (Senior citizen /
+  Family-caregiver), profile creation, logout, password-recovery flow. Separate dashboards
+  and permissions per role.
+- **Elderly dashboard** — personalised greeting with live date/time, medicine-adherence
+  ring, daily wellness check-in, family call shortcuts, prominent SOS.
+- **Caregiver dashboard** — linked elder's check-in status, medicines due, latest BP,
+  upcoming appointments, pending assistance requests, sharing permissions.
+- **Emergency SOS** — large accessible button (always visible), confirmation, 5-second
+  cancellable countdown, geolocation with permission, direct `tel:` calling (contacts + 112),
+  alert history. **An alert is never shown as delivered without backend confirmation.**
+- **Medications** — add/edit/delete, dosage, reminder time, daily/weekly schedules,
+  taken/skipped/undo, stock & refill warnings, 7-day adherence chart, history.
+- **Health** — blood pressure, blood sugar, weight records with trend chart, doctor info,
+  medical history, record history. No diagnosis or medical claims.
+- **Family connection** — trusted contacts CRUD, caregiver invitations, one-tap call/message,
+  per-person permission toggles (health / medications / emergency contact).
+- **Appointments** — doctor, hospital, date/time, reason, notes, complete/cancel, history.
+- **Daily wellness check-in** — feeling, eaten, assistance needed; saved with history.
+- **Assistance requests** — groceries, household help, medical visits, healthcare services,
+  general support, with status tracking (pending → accepted → in-progress → completed).
+- **Notifications** — medication, appointment, caregiver, request and SOS updates.
+- **Companion** — chat with quick prompts and Web Speech voice input; answers from your
+  actual medicines/appointments/contacts; medical questions deflect to doctor/family.
+- **Accessibility** — large type and touch targets (≥48px), high-contrast forest/cream
+  palette, focus rings, ARIA labels/live regions, reduced-motion, larger-text mode,
+  bottom navigation (Home · Health · Family · Assistance · Profile) + desktop sidebar.
 
-## Tech
+## Tech stack & architecture
 
-- Plain **HTML / CSS / JavaScript** — zero dependencies, no build step, no external requests.
-- `logic.js` is pure, DOM-free logic shared by the UI and the tests (UMD-style export:
-  `window.SahaayaLogic` in the browser, `module.exports` in Node).
-- Tests use Node's built-in test runner (`node:test`) — nothing to install.
-
-## Project structure
+- **React 18 + TypeScript + Vite**, **Tailwind CSS**, **Lucide** icons
+- **Supabase-ready**: client in `src/lib/supabase.ts`, full Postgres schema with
+  **row-level security** in [`supabase/schema.sql`](supabase/schema.sql)
 
 ```
-sahaaya/
-├── index.html          # page structure
-├── styles.css          # styling (responsive, accessible)
-├── app.js              # UI wiring, Web Speech API, localStorage
-├── logic.js            # pure logic: intent replies, medication schedule/adherence
-└── tests/
-    └── logic.test.js   # node:test suite for logic.js
+src/
+  App.tsx            app shell · auth · elder & caregiver dashboards · profile
+  pages.tsx          medications · health
+  pages2.tsx         family · appointments · assistance · SOS · notifications · companion
+  components/ui.tsx  Card · Btn · Modal · Field · Badge · Empty states
+  lib/types.ts       domain types
+  lib/store.tsx      state + seed demo data + toasts (localStorage persistence)
+  lib/supabase.ts    backend adapter (Supabase or local demo)
+supabase/schema.sql  tables + RLS policies
+tests/               node:test logic tests
+legacy/              previous vanilla-JS version, kept for reference
 ```
 
-## Run the demo
+## Connecting the real backend (Supabase)
 
-No installation needed. Either:
+1. Create a project at [supabase.com](https://supabase.com).
+2. Run [`supabase/schema.sql`](supabase/schema.sql) in the SQL editor.
+3. Copy `.env.example` to `.env.local`, fill in project URL + anon key, restart `npm run dev`.
+
+Real SOS delivery additionally needs a server function + SMS/push provider (e.g. Twilio/FCM);
+the schema only marks an alert `sent` after provider confirmation.
+
+## Security & privacy
+
+- Supabase schema enables row-level security: elders own their records; caregivers get
+  permission-scoped read access only (health / medications / emergency separately).
+- Never commit `.env.local` or service-role keys. Only the public anon key belongs in
+  `VITE_SUPABASE_ANON_KEY`; RLS is the security boundary.
+- Health data is sensitive: no diagnosis, no medical claims, no selling/sharing data.
+- Demo accounts contain fictional people/readings only; real registered accounts start empty.
+
+## Testing
 
 ```bash
-# Option 1: just open the file
-open index.html        # macOS (or double-click it)
-
-# Option 2: serve it locally (recommended for voice features)
-npx serve .            # or: python3 -m http.server 8000
-# then visit http://localhost:8000
+npm run typecheck
+npm test
+npm run build
 ```
 
-Things to try:
+## Honest limitations (demo mode)
 
-1. Tap a quick-message chip, or type *"Did I take my medicine?"*
-2. Tap **🎙️ Speak** (Chrome/Edge) and say *"Hello"* — replies can be read aloud.
-3. Add a medication reminder for a time that has already passed today → it shows as **due**.
-4. Mark doses **Taken** and watch adherence on the caregiver dashboard update.
-5. Press **SOS** and see the simulated alert appear in the log and dashboard.
+Without Supabase keys the app runs fully on-device: accounts/data live in `localStorage`,
+invite/recovery emails are not sent, SOS alerts are recorded locally and **not delivered**,
+and the companion is rule-based local logic (no AI service called). All seed people,
+readings and phone numbers are fictional. Not a medical device.
 
-## Run the tests
-
-Requires Node.js 18+ (for `node:test`). No `npm install` needed:
+## Scripts
 
 ```bash
-node --test
+npm run dev         # development server
+npm run build       # typecheck + production build → dist/
+npm run preview     # preview production build
+npm run typecheck   # TypeScript only
+npm test            # logic tests
 ```
 
-## Possible next steps
+## Roadmap
 
-- Connect a real LLM API (with a backend proxy so keys stay secret) behind the same
-  `getIntentReply` interface, keeping the local rules as an offline fallback.
-- Real caregiver notifications (e.g. Web Push / SMS via a backend) instead of the simulated log.
-- Scheduled reminder notifications, multiple user profiles, and regional-language support.
+- [ ] Wire Supabase Auth + data sync through the adapter
+- [ ] Push/SMS medication reminders and real SOS delivery
+- [ ] Hindi/Tamil support and voice-first navigation
+- [ ] Pharmacy refill ordering, teleconsultation links
+- [ ] PWA install + offline mode
 
 ## License
 
-[MIT](LICENSE) © 2026 Ignesh Sri Vacchav
+MIT — see [LICENSE](LICENSE).
