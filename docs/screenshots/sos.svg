@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7f1e3"/><stop offset="1" stop-color="#e9e2cf"/></linearGradient></defs>
+<rect width="1200" height="760" fill="url(#bg)"/>
+<rect x="70" y="55" width="1060" height="650" rx="34" fill="#fffaf0" stroke="#d8cdb4"/>
+<rect x="70" y="55" width="230" height="650" rx="34" fill="#243b25"/>
+<text x="105" y="125" font-family="Georgia,serif" font-size="34" fill="#f7f1e3">SAAHAYAA</text>
+<text x="105" y="155" font-family="Arial" font-size="15" fill="#cbd8bd">Elderly care · Family</text>
+<g font-family="Arial" font-size="19" fill="#eef3e4"><text x="105" y="230">⌂  Home</text><text x="105" y="280">♥  Health</text><text x="105" y="330">👥 Family</text><text x="105" y="380">✋ Assistance</text><text x="105" y="430">◉  Profile</text></g>
+<rect x="100" y="590" width="170" height="58" rx="29" fill="#b92823"/><text x="132" y="627" font-family="Arial" font-weight="700" font-size="20" fill="white">🛡 SOS</text>
+<text x="350" y="125" font-family="Arial" font-size="15" letter-spacing="3" fill="#9a6a4a">DEMO SCREEN · FICTIONAL DATA</text>
+<text x="350" y="180" font-family="Georgia,serif" font-size="48" fill="#243b25">Emergency SOS</text>
+<text x="350" y="220" font-family="Arial" font-size="21" fill="#68705f">Confirmation first. Never fake-delivered.</text>
+<circle cx="700" cy="430" r="130" fill="#b92823"/><text x="650" y="450" font-family="Arial" font-weight="800" font-size="54" fill="white">SOS</text><rect x="350" y="590" width="700" height="80" rx="24" fill="#fff1ef" stroke="#e0d5bd"/><text x="378" y="632" font-family="Arial" font-weight="700" font-size="22" fill="#243b25">Honest status</text><text x="378" y="672" font-family="Arial" font-size="20" fill="#4c5548">Demo records locally only — not delivered. Call 112 in a real emergency.</text>
+</svg>
