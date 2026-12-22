@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#052720"/><stop offset="1" stop-color="#0d6b52"/></linearGradient></defs>
+<rect width="1200" height="675" fill="#eef4f1"/>
+<rect width="270" height="675" fill="url(#g)"/>
+<circle cx="62" cy="62" r="30" fill="#2ee6a8"/><text x="62" y="74" font-size="30" text-anchor="middle">♥</text>
+<text x="108" y="58" font-family="sans-serif" font-size="34" font-weight="800" fill="#fff">Sahaaya</text>
+<text x="108" y="84" font-family="sans-serif" font-size="15" fill="#a9cec0">care companion</text>
+<g font-family="sans-serif" font-size="19" font-weight="700" fill="#cfe9de">
+<rect x="24" y="130" width="222" height="52" rx="15" fill="#2ee6a8" fill-opacity=".25"/><text x="48" y="164" fill="#fff">▦  Dashboard</text>
+<text x="48" y="224">💬  Companion</text><text x="48" y="284">💊  Medications</text><text x="48" y="344">♥  Health</text><text x="48" y="404">👨‍👩‍👧  Family</text><text x="48" y="464">⚙  Settings</text></g>
+<rect x="24" y="520" width="222" height="76" rx="19" fill="#f4513f"/><text x="48" y="568" font-family="sans-serif" font-size="30" font-weight="900" fill="#fff">● SOS</text>
+<rect x="310" y="36" width="850" height="220" rx="26" fill="url(#g)"/>
+<text x="350" y="96" font-family="sans-serif" font-size="20" font-weight="700" fill="#a9cec0">Tuesday · 22 December</text>
+<text x="350" y="148" font-family="sans-serif" font-size="42" font-weight="900" fill="#fff">Good afternoon, Kamala ji 🙏</text>
+<text x="350" y="192" font-family="sans-serif" font-size="20" fill="#dff5ea">Next dose: Vitamin D3 at 1:00 PM · Priya checks in this evening</text>
+<circle cx="1050" cy="146" r="66" fill="none" stroke="#ffffff" stroke-opacity=".25" stroke-width="13"/>
+<circle cx="1050" cy="146" r="66" fill="none" stroke="#2ee6a8" stroke-width="13" stroke-dasharray="414" stroke-dashoffset="207" stroke-linecap="round" transform="rotate(-90 1050 146)"/>
+<text x="1050" y="158" font-family="sans-serif" font-size="34" font-weight="900" fill="#fff" text-anchor="middle">50%</text>
+<g font-family="sans-serif">
+<rect x="310" y="286" width="196" height="150" rx="22" fill="#fff"/><text x="334" y="330" font-size="30">🩸</text><text x="334" y="376" font-size="34" font-weight="900" fill="#122620">128/82</text><text x="334" y="406" font-size="16" fill="#5d7269">Blood pressure · sample</text>
+<rect x="528" y="286" width="196" height="150" rx="22" fill="#fff"/><text x="552" y="330" font-size="30">❤️</text><text x="552" y="376" font-size="34" font-weight="900" fill="#122620">72 bpm</text><text x="552" y="406" font-size="16" fill="#5d7269">Heart rate · sample</text>
+<rect x="746" y="286" width="196" height="150" rx="22" fill="#fff"/><text x="770" y="330" font-size="30">👣</text><text x="770" y="376" font-size="34" font-weight="900" fill="#122620">3,240</text><text x="770" y="406" font-size="16" fill="#5d7269">Steps today</text>
+<rect x="964" y="286" width="196" height="150" rx="22" fill="#fff"/><text x="988" y="330" font-size="30">💧</text><text x="988" y="376" font-size="34" font-weight="900" fill="#122620">5 / 8</text><text x="988" y="406" font-size="16" fill="#5d7269">Water glasses</text>
+<rect x="310" y="466" width="540" height="170" rx="22" fill="#fff"/><text x="340" y="510" font-size="23" font-weight="800" fill="#122620">Today's medicines</text>
+<text x="340" y="556" font-size="19" fill="#5d7269">✓ Metformin 500 mg · 8:00 AM</text><text x="340" y="596" font-size="19" fill="#5d7269">○ Vitamin D3 · 1:00 PM</text>
+<rect x="880" y="466" width="280" height="170" rx="22" fill="#fff"/><text x="910" y="510" font-size="23" font-weight="800" fill="#122620">Weekly adherence</text>
+<g fill="#0e7a63"><rect x="916" y="556" width="26" height="56" rx="7"/><rect x="956" y="576" width="26" height="36" rx="7"/><rect x="996" y="556" width="26" height="56" rx="7"/><rect x="1036" y="566" width="26" height="46" rx="7"/><rect x="1076" y="556" width="26" height="56" rx="7" fill="#f5a623"/></g>
+</g></svg>
